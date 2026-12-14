@@ -40,12 +40,12 @@ const PRODUCTS_DATA = [
     category: "camisa",
     priceCurrent: 79.99,
     priceBySize: { P: 79.99, M: 79.99, G: 84.99, GG: 84.99 },
-    image: "genesis-assets/camisa-treino-frente.png",
+    image: "genesis-assets/camisa-treino-frente.webp",
     images: [
-      { src: "genesis-assets/camisa-treino-frente.png", alt: "Camisa de treino Gênesis Racing vista de frente, imagem gerada por inteligência artificial." },
-      { src: "genesis-assets/camisa-treino-costas.png", alt: "Camisa de treino Gênesis Racing vista de costas, imagem gerada por inteligência artificial." },
-      { src: "genesis-assets/camisa-treino-detalhe-gola.png", alt: "Detalhe da gola e do peito da camisa de treino, imagem gerada por inteligência artificial." },
-      { src: "genesis-assets/camisa-treino-detalhe-manga.png", alt: "Detalhe da manga da camisa de treino, imagem gerada por inteligência artificial." }
+      { src: "genesis-assets/camisa-treino-frente.webp", alt: "Camisa de treino Gênesis Racing vista de frente, imagem gerada por inteligência artificial." },
+      { src: "genesis-assets/camisa-treino-costas.webp", alt: "Camisa de treino Gênesis Racing vista de costas, imagem gerada por inteligência artificial." },
+      { src: "genesis-assets/camisa-treino-detalhe-gola.webp", alt: "Detalhe da gola e do peito da camisa de treino, imagem gerada por inteligência artificial." },
+      { src: "genesis-assets/camisa-treino-detalhe-manga.webp", alt: "Detalhe da manga da camisa de treino, imagem gerada por inteligência artificial." }
     ],
     imageAlt: "Camisa de treino Gênesis Racing vista de frente, imagem gerada por inteligência artificial.",
     optionLabel: "Tamanho",
@@ -361,7 +361,7 @@ function renderProducts(categoryFilter = "all") {
     : PRODUCTS_DATA.filter(p => p.category === categoryFilter);
 
   container.innerHTML = filtered.map(product => `
-    <article class="product-card product-card--listing" data-category="${product.category}">
+    <article class="product-card product-card--listing" data-category="${product.category}" data-product-id="${product.id}">
       <a href="produto.html?id=${product.id}" class="product-img-wrap" aria-label="Ver detalhes de ${product.name}">
         <span class="product-category-tag">${product.category === "camisa" ? "Camisa" : "Chaveiro"}</span>
         <img src="${product.image}" alt="${product.imageAlt || product.name}" loading="lazy">
@@ -374,7 +374,7 @@ function renderProducts(categoryFilter = "all") {
         </h3>
         <div class="product-prices">
           ${product.priceOld > product.priceCurrent ? `<span class="price-old">R$ ${product.priceOld.toFixed(2).replace(".", ",")}</span>` : ""}
-          <span class="price-current product-current-price">${product.priceBySize ? `A partir de ${formatCurrency(Math.min(...Object.values(product.priceBySize)))}` : formatCurrency(product.priceCurrent)}</span>
+          <span class="price-current product-current-price">${formatCurrency(getProductPrice(product, product.options?.[0] || "Padrão"))}</span>
         </div>
         ${product.id === KEYCHAIN_PRODUCT_ID ? renderKeychainColorPicker("card") : renderProductOptions(product, "card")}
         <div class="product-card-actions">
@@ -390,6 +390,16 @@ function renderProducts(categoryFilter = "all") {
       </div>
     </article>
   `).join("");
+  container.querySelectorAll(".product-card").forEach(card => {
+    const product = filtered.find(item => item.id === card.dataset.productId);
+    const sizeSelect = card.querySelector("#cardVariantSelect");
+    const priceLabel = card.querySelector(".product-current-price");
+    if (!product?.priceBySize || !sizeSelect || !priceLabel) return;
+
+    sizeSelect.addEventListener("change", () => {
+      priceLabel.textContent = formatCurrency(getProductPrice(product, sizeSelect.value));
+    });
+  });
   configureKeychainPickers(container);
 }
 
