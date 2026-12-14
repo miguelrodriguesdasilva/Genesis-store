@@ -141,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
   cursor.className = "custom-cursor";
   cursor.setAttribute("aria-hidden", "true");
   document.body.append(cursor);
-  document.body.classList.add("has-custom-cursor", "has-cursor-spotlight");
+  document.body.classList.add("has-custom-cursor");
 
   [...document.querySelectorAll(".btn, .btn-buy")].forEach(item => {
     item.classList.add("magnetic");
@@ -188,8 +188,6 @@ document.addEventListener("DOMContentLoaded", () => {
       cursor.style.left = `${pointerX}px`;
       cursor.style.top = `${pointerY}px`;
       cursor.classList.add("is-visible");
-      document.documentElement.style.setProperty("--spotlight-x", `${pointerX}px`);
-      document.documentElement.style.setProperty("--spotlight-y", `${pointerY}px`);
       cursorFrame = 0;
     });
   }, { passive: true });

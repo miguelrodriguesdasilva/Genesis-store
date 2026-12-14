@@ -39,8 +39,6 @@ body::before {
     radial-gradient(circle at 100% 42%, rgba(23,83,220,.13), transparent 34rem),
     linear-gradient(145deg, #05070d 0%, #080d18 55%, #05070d 100%);
 }
-body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background: radial-gradient(300px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), rgba(23,83,220,.18), transparent 72%); transition: opacity .25s ease; }
-.has-cursor-spotlight::after { opacity: 1; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
@@ -108,7 +106,7 @@ h3 { font-size: 1.8rem; letter-spacing: .01em; }
 .btn.magnetic:hover { transform: translate3d(var(--mag-x),calc(var(--mag-y) - 3px),0); }
 .btn-buy.magnetic { --mag-x: 0px; --mag-y: 0px; transform: translate3d(var(--mag-x),var(--mag-y),0); transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, background .22s ease; }
 .btn-buy.magnetic:hover { transform: translate3d(var(--mag-x),calc(var(--mag-y) - 2px),0); }
-.tilt-card { --tilt-x: 0deg; --tilt-y: 0deg; transform: perspective(900px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x)); transform-style: preserve-3d; transition: transform .22s ease, box-shadow .22s ease; will-change: transform; }
+.tilt-card { --tilt-x: 0deg; --tilt-y: 0deg; transform: perspective(900px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x)); transform-style: preserve-3d; transition: transform .22s ease, box-shadow .22s ease; }
 .product-card.tilt-card:hover { transform: perspective(900px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x)) translateY(-3px); }
 .js-enabled .reveal.tilt-card { transition: opacity .36s ease, transform .22s ease, box-shadow .22s ease; }
 .js-enabled .reveal.visible.tilt-card { transform: perspective(900px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x)); }
