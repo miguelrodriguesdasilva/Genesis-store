@@ -194,7 +194,9 @@ h3 { font-size: 1.8rem; letter-spacing: .01em; }
 .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 60px; align-items: start; }
 .about-copy p { color: #c3cede; }
 .team-preview { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; align-items: center; }
-.team-preview .about-copy { width: min(100%, 720px); }
+.team-preview .about-copy { width: min(100%, 780px); text-align: center; }
+.team-preview .eyebrow { display: flex; width: max-content; max-width: 100%; justify-content: center; margin: 0 auto 20px; }
+.team-preview h2 { max-width: 780px; margin: 0 auto 22px; line-height: 1.04; }
 .team-preview .about-copy p { max-width: 650px; margin-inline: auto; color: #c3cede; }
 .team-preview .about-copy .btn { margin-top: 6px; }
 .phone-video-placeholder { width: 100%; aspect-ratio: 478/850; display: grid; align-content: center; justify-items: center; gap: 12px; padding: 18px; border-radius: 21px; background: radial-gradient(circle at 50% 35%, rgba(0,72,214,.35), transparent 60%), #05070d; color: #e8edf6; text-align: center; }
@@ -327,6 +329,7 @@ footer { padding: 35px 0 42px; border-top: 1px solid var(--line); background: #0
   .hero { padding: 68px 0 55px; }
   h1 { font-size: clamp(3.2rem, 17vw, 5.5rem); }
   h2 { font-size: clamp(2.7rem, 13vw, 4rem); }
+  .team-preview h2 { font-size: clamp(2.4rem, 10vw, 3.8rem); }
   .hero-art { min-height: 340px; }
   .earth-wrap { width:min(88vw,370px); }
   .earth-logo { width:35%; }
